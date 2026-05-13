@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人收藏簿 ❦ My Little Web Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 配色:羊皮紙 / 墨水 / 鏽紅 ============ */
+:root {
+  --paper:        #f1e6cf;
+  --paper-deep:   #e8d9b8;
+  --paper-edge:   #d4c098;
+  --ink:          #2a1f15;
+  --ink-soft:     #5a4632;
+  --rust:         #9c3320;
+  --rust-deep:    #6b1e0e;
+  --moss:         #4a5d2a;
+  --ochre:        #b8862e;
+  --teal:         #2d5a5c;
+  --stamp:        #8b2a1a;
+  --shadow:       rgba(60, 40, 20, 0.18);
+  --hole-color:   rgba(70, 50, 30, 0.35);
+}
+
+[data-theme="dark"] {
+  --paper:        #1a1612;
+  --paper-deep:   #221c16;
+  --paper-edge:   #2e251c;
+  --ink:          #e8dcc0;
+  --ink-soft:     #b8a888;
+  --rust:         #e07050;
+  --rust-deep:    #c44a30;
+  --moss:         #9bb070;
+  --ochre:        #d9b060;
+  --teal:         #70b0b2;
+  --stamp:        #d05540;
+  --shadow:       rgba(0, 0, 0, 0.5);
+  --hole-color:   rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Old Standard TT', 'Times New Roman', serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+
+  /* 紙張纖維紋理 */
+  background-image:
+    radial-gradient(ellipse at top left, rgba(184,134,46,0.08), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(156,51,32,0.06), transparent 50%),
+    repeating-linear-gradient(
+      8deg,
+      transparent,
+      transparent 2px,
+      rgba(90, 70, 50, 0.015) 2px,
+      rgba(90, 70, 50, 0.015) 3px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      transparent,
+      transparent 3px,
+      rgba(90, 70, 50, 0.018) 3px,
+      rgba(90, 70, 50, 0.018) 4px
+    );
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse at top left, rgba(217,176,96,0.06), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(224,112,80,0.05), transparent 50%),
+    repeating-linear-gradient(
+      8deg,
+      transparent,
+      transparent 2px,
+      rgba(232,220,192,0.012) 2px,
+      rgba(232,220,192,0.012) 3px
+    );
+}
+
+/* 顆粒覆蓋 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='5'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0.35 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] body::before {
+  mix-blend-mode: screen;
+  opacity: 0.08;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ 頂部:報頭 ============ */
+.masthead {
+  text-align: center;
+  border-top: 4px double var(--ink);
+  border-bottom: 4px double var(--ink);
+  padding: 28px 20px 22px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.masthead::before, .masthead::after {
+  content: '❦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  color: var(--rust);
+}
+.masthead::before { left: 18px; }
+.masthead::after  { right: 18px; }
+
+.kicker {
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.masthead h1 {
+  font-family: 'Cormorant Garamond', 'Old Standard TT', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 600;
+  line-height: 1;
+  font-style: italic;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.masthead h1 .amp {
+  color: var(--rust);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.dateline {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dateline span:not(:last-child)::after {
+  content: '·';
+  margin-left: 16px;
+  color: var(--rust);
+}
+
+/* ============ 工具列 ============ */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 0 36px;
+  padding: 14px 18px;
+  background: var(--paper-deep);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box::before {
+  content: '⌕';
+  position: absolute;
+  left: 12px;
+  font-size: 20px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  font-family: 'Special Elite', monospace;
+  font-size: 14px;
+  background: var(--paper);
+  border: 1px dashed var(--ink-soft);
+  color: var(--ink);
+  outline: none;
+  letter-spacing: 0.05em;
+}
+
+.search-box input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
+.search-box input:focus {
+  border-color: var(--rust);
+  border-style: solid;
+}
+
+.theme-toggle {
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 9px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.toolbar-meta {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* ============ 分類導航 ============ */
+.categories-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--ink-soft);
+}
+
+.cat-pill {
+  font-family: 'Special Elite', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.cat-pill:hover {
+  background: var(--ochre);
+  color: var(--paper);
+  border-color: var(--ochre);
+}
+
+.cat-pill.active {
+  background: var(--rust);
+  color: var(--paper);
+  border-color: var(--rust);
+}
+
+/* ============ 分類區塊 ============ */
+.category-section {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.category-section.hidden {
+  display: none;
+}
+
+.cat-header {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+
+.cat-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.cat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--rust);
+  font-weight: 500;
+}
+
+.cat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.cat-subtitle {
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+
+/* ============ 書籤卡片 (剪貼簿風) ============ */
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.bookmark {
+  background: var(--paper-deep);
+  border: 1px solid var(--ink);
+  padding: 18px 18px 16px;
+  position: relative;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* 卡片左上角的圖釘 */
+.bookmark::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--ochre), var(--rust-deep) 80%);
+  box-shadow: 0 2px 3px var(--shadow);
+  z-index: 2;
+}
+
+/* 微旋轉,像隨手貼上 */
+.bookmark:nth-child(3n)   { transform: rotate(-0.6deg); }
+.bookmark:nth-child(3n+1) { transform: rotate(0.4deg); }
+.bookmark:nth-child(3n+2) { transform: rotate(-0.2deg); }
+
+.bookmark:hover {
+  transform: rotate(0) translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+
+.bookmark-num {
+  font-family: 'Special Elite', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.bookmark-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.bookmark-url {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--rust);
+  margin-bottom: 12px;
+  word-break: break-all;
+  letter-spacing: -0.01em;
+}
+
+.bookmark-note {
+  font-family: 'Old Standard TT', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  flex: 1;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--ochre);
+}
+
+.bookmark-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ink-soft);
+}
+
+.tag {
+  font-family: 'Special Elite', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  background: var(--paper);
+  border: 1px solid var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+/* 為某些卡片加一個郵戳 */
+.bookmark.stamped::after {
+  content: '★ FAV ★';
+  position: absolute;
+  top: 18px;
+  right: -8px;
+  font-family: 'Special Elite', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  padding: 3px 10px;
+  transform: rotate(8deg);
+  opacity: 0.85;
+  background: var(--paper-deep);
+  pointer-events: none;
+}
+
+/* ============ 無結果狀態 ============ */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-soft);
+  display: none;
+}
+
+.no-results.show { display: block; }
+
+.no-results::before {
+  content: '✦';
+  display: block;
+  font-size: 36px;
+  color: var(--rust);
+  margin-bottom: 12px;
+}
+
+/* ============ 頁尾 ============ */
+.colophon {
+  margin-top: 80px;
+  padding: 24px 20px;
+  border-top: 4px double var(--ink);
+  text-align: center;
+  font-family: 'Special Elite', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.colophon .ornament {
+  color: var(--rust);
+  font-size: 16px;
+  margin: 0 8px;
+}
+
+/* ============ 響應式 ============ */
+@media (max-width: 640px) {
+  body { padding: 24px 14px 60px; }
+  .masthead { padding: 22px 14px 18px; }
+  .masthead::before, .masthead::after { font-size: 18px; }
+  .bookmarks-grid { grid-template-columns: 1fr; gap: 18px; }
+  .cat-subtitle { display: none; }
+  .toolbar { padding: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============ 報頭 ============ -->
+  <header class="masthead">
+    <div class="kicker">— Vol. I · No. 1 · 個人收藏 —</div>
+    <h1>My Little Web <span class="amp">&</span> Atlas</h1>
+    <div class="dateline">
+      <span>Est. MMXXVI</span>
+      <span>Curated by Hand</span>
+      <span>Updated Often</span>
+    </div>
+  </header>
+
+  <!-- ============ 工具列 ============ -->
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="搜尋標題、網址、標籤或備註……" autocomplete="off">
+    </div>
+    <button class="theme-toggle" id="themeToggle">
+      <span id="themeIcon">☾</span><span id="themeLabel">夜讀模式</span>
+    </button>
+    <div class="toolbar-meta" id="countMeta">— 篇 收 錄 —</div>
+  </div>
+
+  <!-- ============ 分類導航 ============ -->
+  <nav class="categories-nav" id="catNav">
+    <a href="#" class="cat-pill active" data-cat="all">全 部</a>
+    <!-- 由 JS 自動生成其餘 -->
+  </nav>
+
+  <!-- ============ 無結果 ============ -->
+  <div class="no-results" id="noResults">
+    抱歉,這頁書籤裡沒有相符的條目。<br>
+    <small style="font-family:'Special Elite',monospace; font-size:12px; letter-spacing:0.15em;">— 試試別的關鍵字 —</small>
+  </div>
+
+  <!-- ============ 書籤資料 (直接改這裡!) ============ -->
+  <main id="bookmarks-root">
+
+    <!-- ==================== 分類 01 ==================== -->
+    <section class="category-section" data-category="閱讀">
+      <div class="cat-header">
+        <span class="cat-number">№ 01</span>
+        <h2 class="cat-title">閱讀 &amp; 文字</h2>
+        <span class="cat-subtitle">— Reading Room —</span>
+      </div>
+      <div class="bookmarks-grid">
+
+        <a class="bookmark stamped" href="https://www.are.na" target="_blank" rel="noopener"
+           data-tags="設計 靈感 收藏">
+          <div class="bookmark-num">№ 001</div>
+          <div class="bookmark-title">Are.na</div>
+          <div class="bookmark-url">are.na</div>
+          <div class="bookmark-note">慢速、靜謐的資料蒐集網絡。像在線的剪貼簿,適合長線研究與靈感整理。</div>
+          <div class="bookmark-tags">
+            <span class="tag">設計</span>
+            <span class="tag">靈感</span>
+            <span class="tag">收藏</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://longreads.com" target="_blank" rel="noopener"
+           data-tags="長文 新聞 深度">
+          <div class="bookmark-num">№ 002</div>
+          <div class="bookmark-title">Longreads</div>
+          <div class="bookmark-url">longreads.com</div>
+          <div class="bookmark-note">每週推薦長篇報導與隨筆。值得花一個下午,泡杯茶慢慢讀。</div>
+          <div class="bookmark-tags">
+            <span class="tag">長文</span>
+            <span class="tag">新聞</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://aeon.co" target="_blank" rel="noopener"
+           data-tags="哲學 隨筆 思想">
+          <div class="bookmark-num">№ 003</div>
+          <div class="bookmark-title">Aeon</div>
+          <div class="bookmark-url">aeon.co</div>
+          <div class="bookmark-note">哲學、科學、文化交匯處的長篇隨筆。文章密度高,適合反覆閱讀。</div>
+          <div class="bookmark-tags">
+            <span class="tag">哲學</span>
+            <span class="tag">隨筆</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== 分類 02 ==================== -->
+    <section class="category-section" data-category="工具">
+      <div class="cat-header">
+        <span class="cat-number">№ 02</span>
+        <h2 class="cat-title">工具 &amp; 實用</h2>
+        <span class="cat-subtitle">— The Workshop —</span>
+      </div>
+      <div class="bookmarks-grid">
+
+        <a class="bookmark stamped" href="https://github.com" target="_blank" rel="noopener"
+           data-tags="程式 開發 git">
+          <div class="bookmark-num">№ 004</div>
+          <div class="bookmark-title">GitHub</div>
+          <div class="bookmark-url">github.com</div>
+          <div class="bookmark-note">不用多介紹了。程式碼的公共圖書館。</div>
+          <div class="bookmark-tags">
+            <span class="tag">程式</span>
+            <span class="tag">開發</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://excalidraw.com" target="_blank" rel="noopener"
+           data-tags="繪圖 線框 白板">
+          <div class="bookmark-num">№ 005</div>
+          <div class="bookmark-title">Excalidraw</div>
+          <div class="bookmark-url">excalidraw.com</div>
+          <div class="bookmark-note">手繪風的白板工具。最快畫流程圖、線框圖的方式。</div>
+          <div class="bookmark-tags">
+            <span class="tag">繪圖</span>
+            <span class="tag">白板</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://regex101.com" target="_blank" rel="noopener"
+           data-tags="正則 程式 工具">
+          <div class="bookmark-num">№ 006</div>
+          <div class="bookmark-title">regex101</div>
+          <div class="bookmark-url">regex101.com</div>
+          <div class="bookmark-note">正則表達式的試煉場。再也不用對著黑盒子瞎猜。</div>
+          <div class="bookmark-tags">
+            <span class="tag">正則</span>
+            <span class="tag">工具</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== 分類 03 ==================== -->
+    <section class="category-section" data-category="設計">
+      <div class="cat-header">
+        <span class="cat-number">№ 03</span>
+        <h2 class="cat-title">設計 &amp; 視覺</h2>
+        <span class="cat-subtitle">— Visual Cabinet —</span>
+      </div>
+      <div class="bookmarks-grid">
+
+        <a class="bookmark" href="https://fonts.google.com" target="_blank" rel="noopener"
+           data-tags="字體 排版 免費">
+          <div class="bookmark-num">№ 007</div>
+          <div class="bookmark-title">Google Fonts</div>
+          <div class="bookmark-url">fonts.google.com</div>
+          <div class="bookmark-note">免費字體大全。給網站找衣服穿的地方。</div>
+          <div class="bookmark-tags">
+            <span class="tag">字體</span>
+            <span class="tag">排版</span>
+          </div>
+        </a>
+
+        <a class="bookmark stamped" href="https://www.typewolf.com" target="_blank" rel="noopener"
+           data-tags="字體 排版 靈感">
+          <div class="bookmark-num">№ 008</div>
+          <div class="bookmark-title">Typewolf</div>
+          <div class="bookmark-url">typewolf.com</div>
+          <div class="bookmark-note">每天推薦一個有趣的字體搭配。找排版靈感最快的去處。</div>
+          <div class="bookmark-tags">
+            <span class="tag">字體</span>
+            <span class="tag">靈感</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://www.behance.net" target="_blank" rel="noopener"
+           data-tags="設計 作品集">
+          <div class="bookmark-num">№ 009</div>
+          <div class="bookmark-title">Behance</div>
+          <div class="bookmark-url">behance.net</div>
+          <div class="bookmark-note">設計師作品集大本營。看膩了主流網站時來這裡換換眼。</div>
+          <div class="bookmark-tags">
+            <span class="tag">設計</span>
+            <span class="tag">作品集</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ==================== 分類 04 ==================== -->
+    <section class="category-section" data-category="閒逛">
+      <div class="cat-header">
+        <span class="cat-number">№ 04</span>
+        <h2 class="cat-title">閒 逛 &amp; 奇 趣</h2>
+        <span class="cat-subtitle">— Curiosities —</span>
+      </div>
+      <div class="bookmarks-grid">
+
+        <a class="bookmark" href="https://neal.fun" target="_blank" rel="noopener"
+           data-tags="趣味 互動">
+          <div class="bookmark-num">№ 010</div>
+          <div class="bookmark-title">neal.fun</div>
+          <div class="bookmark-url">neal.fun</div>
+          <div class="bookmark-note">一個人做的奇怪小網站合集。打發時間的絕佳去處。</div>
+          <div class="bookmark-tags">
+            <span class="tag">趣味</span>
+            <span class="tag">互動</span>
+          </div>
+        </a>
+
+        <a class="bookmark stamped" href="https://www.wikipedia.org" target="_blank" rel="noopener"
+           data-tags="百科 學習">
+          <div class="bookmark-num">№ 011</div>
+          <div class="bookmark-title">Wikipedia</div>
+          <div class="bookmark-url">wikipedia.org</div>
+          <div class="bookmark-note">人類文明的便利貼。從任何條目都能跳到任何條目。</div>
+          <div class="bookmark-tags">
+            <span class="tag">百科</span>
+            <span class="tag">學習</span>
+          </div>
+        </a>
+
+        <a class="bookmark" href="https://archive.org" target="_blank" rel="noopener"
+           data-tags="檔案 歷史 免費">
+          <div class="bookmark-num">№ 012</div>
+          <div class="bookmark-title">Internet Archive</div>
+          <div class="bookmark-url">archive.org</div>
+          <div class="bookmark-note">網路的記憶體。失傳的網頁、老書、舊軟體都在這裡。</div>
+          <div class="bookmark-tags">
+            <span class="tag">檔案</span>
+            <span class="tag">歷史</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 頁尾 ============ -->
+  <footer class="colophon">
+    <span class="ornament">❦</span>
+    手 工 整 理 · 偶 爾 更 新
+    <span class="ornament">❦</span>
+    Made with paper, ink &amp; HTML
+    <span class="ornament">❦</span>
+  </footer>
+
+</div>
+
+<script>
+// ============ 主題切換 ============
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon   = document.getElementById('themeIcon');
+const themeLabel  = document.getElementById('themeLabel');
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeIcon.textContent = '☀';
+    themeLabel.textContent = '日讀模式';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeIcon.textContent = '☾';
+    themeLabel.textContent = '夜讀模式';
+  }
+}
+
+// 讀取保存的主題(若沒有則依系統)
+const saved = localStorage.getItem('theme');
+if (saved) {
+  applyTheme(saved);
+} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  applyTheme('dark');
+}
+
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
+});
+
+// ============ 自動生成分類導航 ============
+const catNav = document.getElementById('catNav');
+const sections = document.querySelectorAll('.category-section');
+sections.forEach(sec => {
+  const cat = sec.dataset.category;
+  const a = document.createElement('a');
+  a.href = '#';
+  a.className = 'cat-pill';
+  a.dataset.cat = cat;
+  a.textContent = cat;
+  catNav.appendChild(a);
+});
+
+// 統計總數
+const totalCount = document.querySelectorAll('.bookmark').length;
+document.getElementById('countMeta').textContent = `共 ${totalCount} 篇 收 錄`;
+
+// ============ 分類篩選 ============
+catNav.addEventListener('click', (e) => {
+  if (e.target.classList.contains('cat-pill')) {
+    e.preventDefault();
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    const cat = e.target.dataset.cat;
+    sections.forEach(sec => {
+      if (cat === 'all' || sec.dataset.category === cat) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+    // 清空搜尋,並重新跑 filter
+    document.getElementById('search').value = '';
+    runSearch();
+  }
+});
+
+// ============ 搜尋 ============
+const searchInput = document.getElementById('search');
+const noResults   = document.getElementById('noResults');
+
+function runSearch() {
+  const q = searchInput.value.trim().toLowerCase();
+  let totalVisible = 0;
+
+  sections.forEach(sec => {
+    if (sec.classList.contains('hidden') && q === '') return;
+
+    const cards = sec.querySelectorAll('.bookmark');
+    let sectionVisible = 0;
+
+    cards.forEach(card => {
+      const title = card.querySelector('.bookmark-title').textContent.toLowerCase();
+      const url   = card.querySelector('.bookmark-url').textContent.toLowerCase();
+      const note  = (card.querySelector('.bookmark-note')?.textContent || '').toLowerCase();
+      const tags  = (card.dataset.tags || '').toLowerCase();
+
+      const match = !q || title.includes(q) || url.includes(q)
+                       || note.includes(q)  || tags.includes(q);
+
+      card.style.display = match ? '' : 'none';
+      if (match) sectionVisible++;
+    });
+
+    // 搜尋時:若分類完全沒匹配項就隱藏
+    if (q !== '') {
+      sec.style.display = sectionVisible > 0 ? '' : 'none';
+    } else {
+      sec.style.display = '';
+    }
+    totalVisible += sectionVisible;
+  });
+
+  noResults.classList.toggle('show', totalVisible === 0);
+}
+
+searchInput.addEventListener('input', runSearch);
+
+// 搜尋時,把分類按鈕重置到「全部」
+searchInput.addEventListener('focus', () => {
+  if (document.querySelector('.cat-pill.active').dataset.cat !== 'all') {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    document.querySelector('.cat-pill[data-cat="all"]').classList.add('active');
+    sections.forEach(sec => sec.classList.remove('hidden'));
+  }
+});
+</script>
+
+</body>
+</html>
